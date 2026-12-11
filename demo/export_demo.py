@@ -3,7 +3,7 @@
 Usage: python demo/export_demo.py <folder holding Data/ and deployment/> demo/forecasts.json
 """
 import sys, json, numpy as np, pandas as pd, joblib
-cache, out = sys.argv[1], sys.argv[2]
+cache, out = sys.argv[1].rstrip('/') + '/', sys.argv[2]
 S=['store_nbr','family','onpromotion','perishable','oil_price','temperature','precipitation','day_of_week','is_month_start','is_month_end','month','year','store_type','city','state','day_type','Event Scale','locale_name','transactions','sales_lag_1','sales_lag_7','sales_lag_14','sales_lag_28','sales_roll_mean_7','sales_roll_mean_14','sales_roll_mean_28']
 T=S[:18]+['trans_lag_1','trans_lag_7','trans_lag_14','trans_roll_mean_7','trans_roll_mean_14']
 VS, HS, VE = pd.Timestamp('2017-07-01'), pd.Timestamp('2017-05-06'), pd.Timestamp('2017-08-15')
@@ -35,7 +35,8 @@ meta={'dates_start':str(HS.date()),'n_days':len(dates),'valid_start_index':vi,
 # dataset summaries from the cleaned data
 c=pd.concat([pd.read_parquet(cache+f"Data/store-sales-time-series-forecasting/part-{i:04d}.snappy.parquet") for i in range(16)])
 c['date']=pd.to_datetime(c['date']); c['day_type']=c['day_type'].astype('object').fillna('Regular day')
-wk=c.set_index('date')['unit_sales'].resample('W').sum()
+days=c.groupby(pd.Grouper(key='date',freq='W'))['date'].nunique()
+wk=c.set_index('date')['unit_sales'].resample('W').sum()[days==7]  # full weeks only
 promo=c.groupby(['family','onpromotion'])['unit_sales'].mean().unstack()
 promo=promo.dropna().sort_values(1,ascending=False)
 dow=c.groupby(c.date.dt.dayofweek)['unit_sales'].mean()
