@@ -1,14 +1,25 @@
+import os
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+# The cleaned Parquet dataset ships with the repo in Data/. Set SALES_DATA_PATH to use another copy.
+DATA_PATH = Path(os.environ.get(
+    "SALES_DATA_PATH",
+    Path(__file__).resolve().parent.parent / "Data" / "store-sales-time-series-forecasting",
+))
+
 # Load data
 @st.cache_data
 def load_data():
-    return pd.read_parquet(r"C:\Users\alqay\OneDrive\Desktop\store-sales-time-series-forecasting", engine="pyarrow")
+    return pd.read_parquet(DATA_PATH, engine="pyarrow")
 
 df = load_data()
 df['date'] = pd.to_datetime(df['date'])
+# Days with no holiday or event have no day type; label them so the charts can group them.
+df['day_type'] = df['day_type'].fillna("Regular day")
 
 # Title and description
 st.title("Store Sales Dashboard")
@@ -24,7 +35,7 @@ date_range = st.sidebar.date_input("Date Range", [df['date'].min(), df['date'].m
 filtered_df = df[
     (df['city'] == city) &
     (df['store_type'] == store_type) &
-    (df['date'].between(date_range[0], date_range[1]))
+    (df['date'].between(pd.Timestamp(date_range[0]), pd.Timestamp(date_range[-1])))
 ]
 
 # 1. Sales Over Time

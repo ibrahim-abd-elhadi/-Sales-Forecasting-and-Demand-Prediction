@@ -38,6 +38,12 @@ streamlit run deploy_stremlit.py   # web app
 python deployment.py               # Flask API on port 5000
 ```
 
+The EDA dashboard reads the cleaned data in `Data/`:
+
+```bash
+streamlit run NoteBooks/dashboard.py
+```
+
 ## Tech stack
 
 Python, pandas, NumPy, LightGBM, scikit-learn, Plotly, Streamlit, Flask, Parquet
