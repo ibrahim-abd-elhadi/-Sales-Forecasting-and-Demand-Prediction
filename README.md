@@ -47,3 +47,7 @@ streamlit run NoteBooks/dashboard.py
 ## Tech stack
 
 Python, pandas, NumPy, LightGBM, scikit-learn, Plotly, Streamlit, Flask, Parquet
+
+## License
+
+MIT. See [LICENSE](LICENSE).
