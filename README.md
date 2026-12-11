@@ -4,6 +4,8 @@ Forecasts daily unit sales and store transactions for a grocery chain, so a busi
 
 Built on Kaggle's store-sales time series data (Corporación Favorita stores in Ecuador, 2013 to 2017).
 
+**Live demo:** [Store Sales Forecasting on Hugging Face](https://huggingface.co/spaces/ibrahim-abd-elhady/store-sales-forecasting). Pick a store and product family and compare the forecast with actual sales.
+
 ## Results
 
 | Model | Metric | Validation |
@@ -28,6 +30,7 @@ Built on Kaggle's store-sales time series data (Corporación Favorita stores in 
 | `src/` | Weather data collection |
 | `reports/` | EDA and feature engineering reports |
 | `Data/` | Processed Parquet data |
+| `demo/` | Precomputed forecasts behind the live demo, and the script that makes them |
 
 ## Run it
 
